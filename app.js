@@ -1,9 +1,15 @@
 // NeoFax Formulary & Smart Pediatric Dose Calculator Core Engine (v2.3.0)
 
 const TOTAL_PAGES = 953;
+
+// Some calculator doses were extracted from the wrong drug's pages or lost their per-minute units.
+// Keep this off until every dose in calculator_drugs.js has been checked against the book.
+const FORMULARY_DOSING_ENABLED = false;
+
 let drugsData = [];
 let pagesTextData = {};
-let currentPageIndex = 0; // 0-indexed (0 = Book page 840)
+const FRONT_MATTER_PAGES = 7; // Cover and contents; PDF page 8 is printed page 1
+let currentPageIndex = 0; // 0-indexed PDF page
 let currentDrug = null;
 let currentTab = 'book'; // 'book' or 'calc'
 let calcMode = 'formulary'; // 'formulary' or 'custom'
@@ -227,15 +233,26 @@ function highlightMatch(text, query) {
 }
 
 // 4. Page Viewer
+// Number printed on the page (front matter shows as 1)
+function printedPage(index) {
+  return Math.max(1, index + 1 - FRONT_MATTER_PAGES);
+}
+
+// The drug whose monograph covers this page, including its continuation pages
+function drugAtPage(index) {
+  return drugsData.reduce((best, d) =>
+    d.page_index <= index && (!best || d.page_index > best.page_index) ? d : best, null);
+}
+
 function goToPage(index) {
   currentPageIndex = Math.max(0, Math.min(index, TOTAL_PAGES - 1));
-  const bookPage = 840 + currentPageIndex;
+  const bookPage = printedPage(currentPageIndex);
 
   // Title
   if (currentDrug && currentDrug.page_index === currentPageIndex) {
     viewerDrugTitle.textContent = currentDrug.name;
   } else {
-    const match = drugsData.find(d => d.page_index === currentPageIndex);
+    const match = drugAtPage(currentPageIndex);
     viewerDrugTitle.textContent = match ? match.name : 'NeoFax Formulary';
   }
 
@@ -247,7 +264,7 @@ function goToPage(index) {
 
 function loadPageImage(index) {
   spinner.style.display = 'flex';
-  const imgUrl = `pages/page_${index}.webp`;
+  const imgUrl = `pages/page_${index + 1}.webp`; // Files are named by 1-based PDF page
 
   pageImage.onload = () => {
     spinner.style.display = 'none';
@@ -256,7 +273,7 @@ function loadPageImage(index) {
     // Auto-retry with cache-busting timestamp
     if (!pageImage.dataset.retried) {
       pageImage.dataset.retried = '1';
-      pageImage.src = `pages/page_${index}.webp?t=${Date.now()}`;
+      pageImage.src = `pages/page_${index + 1}.webp?t=${Date.now()}`;
       return;
     }
     spinner.style.display = 'none';
@@ -293,25 +310,25 @@ calcDrugBtn.addEventListener('click', () => {
 
 // 5. Jump to Page Modal
 searchJumpBtn.addEventListener('click', () => {
-  jumpPageInput.value = 840 + currentPageIndex;
+  jumpPageInput.value = printedPage(currentPageIndex);
   jumpModal.classList.add('show');
   jumpPageInput.focus();
 });
 
 pageJumpPill.addEventListener('click', () => {
-  jumpPageInput.value = 840 + currentPageIndex;
+  jumpPageInput.value = printedPage(currentPageIndex);
   jumpModal.classList.add('show');
   jumpPageInput.focus();
 });
 
 btnConfirmJump.addEventListener('click', () => {
   const val = parseInt(jumpPageInput.value, 10);
-  if (val >= 840 && val <= 1283) {
+  if (val >= 1 && val <= TOTAL_PAGES - FRONT_MATTER_PAGES) {
     jumpModal.classList.remove('show');
-    goToPage(val - 840);
+    goToPage(val + FRONT_MATTER_PAGES - 1);
     showScreen('page');
   } else {
-    alert('Please enter a valid page number between 840 and 1283.');
+    alert(`Please enter a valid page number between 1 and ${TOTAL_PAGES - FRONT_MATTER_PAGES}.`);
   }
 });
 
@@ -329,7 +346,7 @@ copyTextBtn.addEventListener('click', () => {
 
 function openTextModal(text) {
   const title = viewerDrugTitle.textContent;
-  textModalTitle.textContent = `${title} - P. ${840 + currentPageIndex}`;
+  textModalTitle.textContent = `${title} - P. ${printedPage(currentPageIndex)}`;
   textModalBody.textContent = text || 'No extracted text available for this page.';
   textModal.classList.add('show');
 }
@@ -351,7 +368,7 @@ exportPageBtn.addEventListener('click', () => {
 
 exportImageBtn.addEventListener('click', async () => {
   exportModal.classList.remove('show');
-  const bookPage = 840 + currentPageIndex;
+  const bookPage = printedPage(currentPageIndex);
   const title = viewerDrugTitle.textContent.replace(/[^A-Za-z0-9]/g, '_');
   const filename = `HarrietLane_P${bookPage}_${title}.webp`;
 
@@ -374,7 +391,7 @@ exportImageBtn.addEventListener('click', async () => {
 
 exportTextBtn.addEventListener('click', async () => {
   exportModal.classList.remove('show');
-  const bookPage = 840 + currentPageIndex;
+  const bookPage = printedPage(currentPageIndex);
   const title = viewerDrugTitle.textContent;
   const text = pagesTextData[String(currentPageIndex)] || '';
 
@@ -458,8 +475,7 @@ function initCalculator() {
 
   // Jump to Book
   btnViewInBook.addEventListener('click', () => {
-    const page = parseInt(btnViewInBook.dataset.page || '840', 10);
-    const pIdx = Math.max(0, Math.min(page - 840, TOTAL_PAGES - 1));
+    const pIdx = parseInt(btnViewInBook.dataset.pageIndex || '0', 10);
     switchTab('book');
     goToPage(pIdx);
     showScreen('page');
@@ -490,7 +506,7 @@ function setCalcMode(mode) {
     resultDrugTitle.textContent = 'Custom Pediatric Regimen';
     calcNotesText.textContent = 'Custom mode allows entering any target dose per kg and commercial liquid strength.';
     btnViewBookText.textContent = '📖 Browse NeoFax Formulary';
-    btnViewInBook.dataset.page = '840';
+    btnViewInBook.dataset.pageIndex = '0';
     calculateDose();
   }
 }
@@ -590,7 +606,7 @@ function onDrugSelected() {
   onFormulationSelected();
 
   btnViewBookText.textContent = `📖 Open ${drug.name.split(' ')[0]} in NeoFax (P. ${drug.book_page})`;
-  btnViewInBook.dataset.page = drug.book_page.toString();
+  btnViewInBook.dataset.pageIndex = drug.page_index.toString();
 
   calculateDose();
 }
@@ -664,6 +680,20 @@ function selectDrugInCalculator(drugName) {
 
 // 9. Core Accurate Pediatric Dose Calculation
 function calculateDose() {
+  const paused = calcMode === 'formulary' && !FORMULARY_DOSING_ENABLED;
+  document.getElementById('result-card').classList.toggle('dosing-paused', paused);
+  if (paused) {
+    const selected = CALCULATOR_DRUGS.find(d => d.id === drugSelect.value);
+    indicationGroup.style.display = 'none';
+    concentrationGroup.style.display = 'none';
+    resultDrugTitle.textContent = selected ? selected.name : 'NeoFax';
+    updateAlerts([
+      '⚠️ NeoFax dose calculation is paused while the doses are checked against the book. Please refer to the drug page.',
+      '<span dir="rtl">حساب جرعات NeoFax متوقف مؤقتاً لمراجعة الجرعات. راجع صفحة الدواء في الكتاب.</span>'
+    ]);
+    return;
+  }
+
   const weightKg = parseFloat(patientWeightInput.value);
 
   if (isNaN(weightKg) || weightKg <= 0) {

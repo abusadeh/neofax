@@ -1,10 +1,10 @@
-const CACHE_NAME = 'neofax-2024-v2.5.1';
+const CACHE_NAME = 'neofax-2024-v2.5.2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=2.5.1',
-  './app.js?v=2.5.1',
-  './calculator_drugs.js?v=2.5.1',
+  './style.css?v=2.5.2',
+  './app.js?v=2.5.2',
+  './calculator_drugs.js?v=2.5.2',
   './manifest.json',
   './drugs_index.json',
   './pages_text.json',
@@ -16,7 +16,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching core assets v2.5.1...');
+      console.log('[SW] Pre-caching core assets v2.5.2...');
       return cache.addAll(CORE_ASSETS).catch((err) => {
         console.warn('[SW] Core asset pre-caching partial failure:', err);
       });

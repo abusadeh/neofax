@@ -898,6 +898,13 @@ body {
   color: #0f172a;
 }
 
+.dosing-paused .safety-badge,
+.dosing-paused .result-hero,
+.dosing-paused .breakdown-grid,
+.dosing-paused .calc-notes-box {
+  display: none;
+}
+
 .calc-alert-box {
   padding: 10px 12px;
   border-radius: 10px;

@@ -18,7 +18,7 @@
   <link rel="manifest" href="manifest.json">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.5.1">
+  <link rel="stylesheet" href="style.css?v=2.5.2">
 </head>
 <body>
 
@@ -291,7 +291,7 @@
 
       <div class="viewer-title-box">
         <div id="viewer-drug-title" class="viewer-drug-title">ACETAMINOPHEN</div>
-        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 840 (1/953)</div>
+        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 1 (1/953)</div>
       </div>
 
       <div class="viewer-actions">
@@ -340,7 +340,7 @@
 
       <div id="page-jump-pill" class="nav-pill">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        <span id="nav-page-indicator">P. 840 (1/953)</span>
+        <span id="nav-page-indicator">P. 1 (1/953)</span>
       </div>
 
       <button id="next-page-btn" class="icon-btn">
@@ -432,8 +432,8 @@
       <button class="icon-btn close-modal-btn">✕</button>
     </div>
     <div class="modal-body">
-      <p style="margin-bottom: 12px; font-weight: 500;">Enter NeoFax page number (840 - 1283):</p>
-      <input type="number" id="jump-page-input" class="search-input" min="840" max="1283" style="text-align: center; font-size: 1.2rem; font-weight: bold;">
+      <p style="margin-bottom: 12px; font-weight: 500;">Enter NeoFax page number (1 - 946):</p>
+      <input type="number" id="jump-page-input" class="search-input" min="1" max="946" style="text-align: center; font-size: 1.2rem; font-weight: bold;">
     </div>
     <div class="modal-footer">
       <button id="btn-confirm-jump" class="btn btn-primary">Go</button>
@@ -446,13 +446,13 @@
 <div id="toast" class="toast-msg">Copied successfully</div>
 
 <!-- Scripts -->
-<script src="calculator_drugs.js?v=2.5.1"></script>
-<script src="app.js?v=2.5.1"></script>
+<script src="calculator_drugs.js?v=2.5.2"></script>
+<script src="app.js?v=2.5.2"></script>
 
 <!-- Service Worker & Aggressive Cache Invalidation -->
 <script>
   (function() {
-    const CURRENT_VERSION = '2.5.1';
+    const CURRENT_VERSION = '2.5.2';
     const storedVersion = localStorage.getItem('harriet_lane_pwa_version');
 
     if (storedVersion !== CURRENT_VERSION) {
