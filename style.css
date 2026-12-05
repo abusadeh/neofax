@@ -898,13 +898,6 @@ body {
   color: #0f172a;
 }
 
-.dosing-paused .safety-badge,
-.dosing-paused .result-hero,
-.dosing-paused .breakdown-grid,
-.dosing-paused .calc-notes-box {
-  display: none;
-}
-
 .calc-alert-box {
   padding: 10px 12px;
   border-radius: 10px;
@@ -964,7 +957,7 @@ body {
 }
 
 .drug-list-container {
-  padding-bottom: 75px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 
