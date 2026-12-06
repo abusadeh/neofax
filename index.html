@@ -18,7 +18,7 @@
   <link rel="manifest" href="manifest.json">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.6.1">
+  <link rel="stylesheet" href="style.css?v=2.7.0">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
             <span class="title-sub">Micromedex · November 2024</span>
           </div>
         </div>
-        <button id="search-jump-btn" class="icon-btn" title="Jump to Page">
+        <button id="search-jump-btn" class="icon-btn" title="Jump to Page" aria-label="Jump to page">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
         </button>
       </div>
@@ -43,8 +43,8 @@
       <!-- Clean Search Box with placeholder -->
       <div class="search-box-wrapper">
         <svg class="search-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="drug-search-input" class="search-input" placeholder="" autocomplete="off" autocorrect="off" spellcheck="false" dir="ltr">
-        <button id="clear-search-btn" class="clear-search-btn" style="display: none;">✕</button>
+        <input type="text" id="drug-search-input" class="search-input" placeholder="" autocomplete="off" autocorrect="off" spellcheck="false" dir="ltr" aria-label="Search drugs">
+        <button id="clear-search-btn" class="clear-search-btn" style="display: none;" aria-label="Clear search">✕</button>
       </div>
     </header>
 
@@ -56,29 +56,34 @@
   <!-- 3. PAGE VIEWER SCREEN -->
   <div id="page-screen" class="screen-view">
     <header class="page-viewer-header">
-      <button id="back-to-search-btn" class="icon-btn" title="Back to Formulary">
+      <button id="back-to-search-btn" class="icon-btn" title="Back to Formulary" aria-label="Back to the drug list">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       </button>
 
       <div class="viewer-title-box">
-        <div id="viewer-drug-title" class="viewer-drug-title">ACETAMINOPHEN</div>
-        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 1 (1/953)</div>
+        <div id="viewer-drug-title" class="viewer-drug-title">Contents</div>
+        <div id="viewer-page-subtitle" class="viewer-page-subtitle">Book P. 1</div>
       </div>
 
       <div class="viewer-actions">
+        <!-- Favorite -->
+        <button id="favorite-btn" class="icon-btn" title="Add to favorites" aria-label="Favorite" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </button>
+
+        <!-- Night mode -->
+        <button id="night-btn" class="icon-btn" title="Night mode" aria-label="Night mode" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
         <!-- Copy Text Button -->
-        <button id="copy-text-btn" class="icon-btn" title="Copy Page Text">
+        <button id="copy-text-btn" class="icon-btn" title="Copy Page Text" aria-label="Copy page text">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         </button>
 
         <!-- Export / Share Page Button -->
-        <button id="export-page-btn" class="icon-btn" title="Export & Share Page">
+        <button id="export-page-btn" class="icon-btn" title="Export & Share Page" aria-label="Export and share page">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-        </button>
-
-        <!-- Direct Search Button -->
-        <button id="direct-search-btn" class="icon-btn" title="Search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
       </div>
     </header>
@@ -87,20 +92,24 @@
       <div id="spinner" class="spinner-overlay" style="display: none;">
         <div class="spinner"></div>
       </div>
-      <img id="page-image" class="page-image" alt="Book Page" />
+      <div id="page-error" class="page-error">
+        <p id="page-error-text">The page could not be drawn.</p>
+        <button id="page-retry-btn" class="btn btn-primary">Try again</button>
+      </div>
+      <canvas id="page-canvas" class="page-canvas" role="img" aria-label="Book page"></canvas>
     </div>
 
     <footer class="bottom-nav">
-      <button id="prev-page-btn" class="icon-btn">
+      <button id="prev-page-btn" class="icon-btn" aria-label="Previous page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
       <div id="page-jump-pill" class="nav-pill">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        <span id="nav-page-indicator">P. 1 (1/953)</span>
+        <span id="nav-page-indicator">Contents</span>
       </div>
 
-      <button id="next-page-btn" class="icon-btn">
+      <button id="next-page-btn" class="icon-btn" aria-label="Next page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </footer>
@@ -113,7 +122,7 @@
   <div class="modal-card">
     <div class="modal-header">
       <h3 id="text-modal-title" class="modal-title">Page Text</h3>
-      <button class="icon-btn close-modal-btn">✕</button>
+      <button class="icon-btn close-modal-btn" aria-label="Close">✕</button>
     </div>
     <div id="text-modal-body" class="modal-body" dir="ltr"></div>
     <div class="modal-footer">
@@ -128,24 +137,24 @@
   <div class="modal-card">
     <div class="modal-header">
       <h3 class="modal-title">Export & Share Page</h3>
-      <button class="icon-btn close-modal-btn">✕</button>
+      <button class="icon-btn close-modal-btn" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
-      <p style="margin-bottom: 14px; font-weight: 500;">Select export format for current page:</p>
+      <p class="modal-intro">Select export format for current page:</p>
       
       <div id="export-image-btn" class="export-option-card">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
         <div>
-          <div style="font-weight: 700; font-size: 0.95rem;">Export High-Resolution Image (PNG)</div>
-          <div style="font-size: 0.8rem; color: #64748b;">Save or share the high-definition original book page</div>
+          <div class="option-title">Export High-Resolution Image (PNG)</div>
+          <div class="option-hint">Save or share the high-definition original book page</div>
         </div>
       </div>
 
       <div id="export-text-btn" class="export-option-card">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
         <div>
-          <div style="font-weight: 700; font-size: 0.95rem;">Share Extracted Text</div>
-          <div style="font-size: 0.8rem; color: #64748b;">Share dosage & prescribing text via WhatsApp, Email, etc.</div>
+          <div class="option-title">Share Extracted Text</div>
+          <div class="option-hint">Share dosage & prescribing text via WhatsApp, Email, etc.</div>
         </div>
       </div>
     </div>
@@ -160,11 +169,11 @@
   <div class="modal-card">
     <div class="modal-header">
       <h3 class="modal-title">Jump to Page</h3>
-      <button class="icon-btn close-modal-btn">✕</button>
+      <button class="icon-btn close-modal-btn" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
-      <p style="margin-bottom: 12px; font-weight: 500;">Enter NeoFax page number (1 - 946):</p>
-      <input type="number" id="jump-page-input" class="search-input" min="1" max="946" style="text-align: center; font-size: 1.2rem; font-weight: bold;">
+      <p class="modal-intro">Enter NeoFax page number (1 - 946):</p>
+      <input type="number" id="jump-page-input" class="search-input jump-input" min="1" max="946" inputmode="numeric">
     </div>
     <div class="modal-footer">
       <button id="btn-confirm-jump" class="btn btn-primary">Go</button>
@@ -177,18 +186,21 @@
 <div id="toast" class="toast-msg">Copied successfully</div>
 
 <!-- Scripts -->
-<script src="app.js?v=2.6.1"></script>
+<script type="module" src="app.js?v=2.7.0"></script>
 
 <!-- Service Worker & Aggressive Cache Invalidation -->
 <script>
   (function() {
-    const CURRENT_VERSION = '2.6.1';
+    const CURRENT_VERSION = '2.7.0';
     const storedVersion = localStorage.getItem('neofax_pwa_version');
 
     if (storedVersion !== CURRENT_VERSION) {
       if ('caches' in window) {
+        // Old releases go; this release's cache and the book cache (the PDF never changes) stay.
         caches.keys().then((keys) => {
-          return Promise.all(keys.map((k) => caches.delete(k)));
+          return Promise.all(keys
+            .filter((k) => !k.startsWith('neofax-book-') && k !== 'neofax-2024-v' + CURRENT_VERSION)
+            .map((k) => caches.delete(k)));
         }).then(() => {
           localStorage.setItem('neofax_pwa_version', CURRENT_VERSION);
           console.log('[PWA] Stale caches purged for v' + CURRENT_VERSION);

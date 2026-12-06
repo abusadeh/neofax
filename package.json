@@ -1,0 +1,9 @@
+{
+  "name": "neofax-pwa",
+  "private": true,
+  "type": "module",
+  "description": "Web copy of the NeoFax 2024 formulary. Only the tests use Node; the site itself is static.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
