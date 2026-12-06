@@ -1,7 +1,7 @@
 {
   "name": "NeoFax 2024 Pediatric Drug Guide",
   "short_name": "NeoFax 2024",
-  "description": "Micromedex NeoFax 2024 Neonatal & Pediatric Drug Formulary and Dose Calculator",
+  "description": "Micromedex NeoFax 2024 Neonatal & Pediatric Drug Formulary",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0d1b2a",

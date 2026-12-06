@@ -168,7 +168,7 @@ function goToPage(index) {
     viewerDrugTitle.textContent = currentDrug.name;
   } else {
     const match = drugAtPage(currentPageIndex);
-    viewerDrugTitle.textContent = match ? match.name : 'NeoFax Formulary';
+    viewerDrugTitle.textContent = match ? match.name : 'Contents';
   }
 
   viewerPageSubtitle.textContent = `Book P. ${bookPage} (${currentPageIndex + 1}/${TOTAL_PAGES})`;
@@ -278,7 +278,7 @@ exportImageBtn.addEventListener('click', async () => {
   exportModal.classList.remove('show');
   const bookPage = printedPage(currentPageIndex);
   const title = viewerDrugTitle.textContent.replace(/[^A-Za-z0-9]/g, '_');
-  const filename = `HarrietLane_P${bookPage}_${title}.webp`;
+  const filename = `NeoFax_P${bookPage}_${title}.webp`;
 
   try {
     const res = await fetch(pageImage.src);

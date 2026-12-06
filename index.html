@@ -18,7 +18,7 @@
   <link rel="manifest" href="manifest.json">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.6.0">
+  <link rel="stylesheet" href="style.css?v=2.6.1">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
           <img src="icon-192.png" alt="Cover" class="app-logo">
           <div class="title-text-group">
             <span class="title-main">NeoFax Handbook</span>
-            <span class="title-sub">The Johns Hopkins Hospital · 24th Ed</span>
+            <span class="title-sub">Micromedex · November 2024</span>
           </div>
         </div>
         <button id="search-jump-btn" class="icon-btn" title="Jump to Page">
@@ -177,24 +177,24 @@
 <div id="toast" class="toast-msg">Copied successfully</div>
 
 <!-- Scripts -->
-<script src="app.js?v=2.6.0"></script>
+<script src="app.js?v=2.6.1"></script>
 
 <!-- Service Worker & Aggressive Cache Invalidation -->
 <script>
   (function() {
-    const CURRENT_VERSION = '2.6.0';
-    const storedVersion = localStorage.getItem('harriet_lane_pwa_version');
+    const CURRENT_VERSION = '2.6.1';
+    const storedVersion = localStorage.getItem('neofax_pwa_version');
 
     if (storedVersion !== CURRENT_VERSION) {
       if ('caches' in window) {
         caches.keys().then((keys) => {
           return Promise.all(keys.map((k) => caches.delete(k)));
         }).then(() => {
-          localStorage.setItem('harriet_lane_pwa_version', CURRENT_VERSION);
+          localStorage.setItem('neofax_pwa_version', CURRENT_VERSION);
           console.log('[PWA] Stale caches purged for v' + CURRENT_VERSION);
         });
       } else {
-        localStorage.setItem('harriet_lane_pwa_version', CURRENT_VERSION);
+        localStorage.setItem('neofax_pwa_version', CURRENT_VERSION);
       }
     }
 
