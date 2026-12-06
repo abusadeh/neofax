@@ -50,6 +50,11 @@ body.night-view {
   animation-delay: 0s !important;
 }
 
+/* A sideways swipe turns the page in the viewer; it must not also be taken as the browser's "go back" gesture. */
+html, body {
+  overscroll-behavior-x: none;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--background);
@@ -335,6 +340,7 @@ body {
   align-items: flex-start;
   justify-content: center;
   padding: 8px;
+  overscroll-behavior: contain;
 }
 
 .page-canvas {

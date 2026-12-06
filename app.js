@@ -10,7 +10,7 @@ import {
   printedPage,
   serializeShortcuts,
   toggleFavorite,
-} from './logic.js?v=2.7.0';
+} from './logic.js?v=2.7.1';
 
 const TOTAL_PAGES = 953;
 const BOOK_PDF = 'neofax_doses.pdf';
@@ -373,12 +373,20 @@ canvasWrapper.addEventListener('touchstart', (event) => {
     ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
     : null; // a second finger means pinching
 }, { passive: true });
+const zoomedIn = () => Boolean(window.visualViewport) && window.visualViewport.scale > 1.01;
+// A sideways drag is ours: taking it from the browser also stops it from being read as the "go back" gesture.
+canvasWrapper.addEventListener('touchmove', (event) => {
+  if (!touchStart || event.touches.length !== 1 || zoomedIn() || !event.cancelable) return;
+  const dx = event.touches[0].clientX - touchStart.x;
+  const dy = event.touches[0].clientY - touchStart.y;
+  if (Math.abs(dx) > 10 && Math.abs(dx) >= 2 * Math.abs(dy)) event.preventDefault();
+}, { passive: false });
 canvasWrapper.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 canvasWrapper.addEventListener('touchend', (event) => {
   const start = touchStart;
   touchStart = null;
   if (!start || event.touches.length > 0) return;
-  if (window.visualViewport && window.visualViewport.scale > 1.01) return; // zoomed in
+  if (zoomedIn()) return;
   const end = event.changedTouches[0];
   const dx = end.clientX - start.x;
   const dy = end.clientY - start.y;

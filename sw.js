@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neofax-2024-v2.7.0';
+const CACHE_NAME = 'neofax-2024-v2.7.1';
 
 // The book and the PDF.js library never change between releases, so they live in a cache of their own
 // that a new release keeps. Change the number in its name only if one of these files changes.
@@ -12,9 +12,9 @@ const BOOK_ASSETS = [
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=2.7.0',
-  './app.js?v=2.7.0',
-  './logic.js?v=2.7.0',
+  './style.css?v=2.7.1',
+  './app.js?v=2.7.1',
+  './logic.js?v=2.7.1',
   './manifest.json',
   './drugs_index.json',
   './pages_text.json',

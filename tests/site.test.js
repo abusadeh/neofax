@@ -71,3 +71,9 @@ test('nothing from the other apps or the removed dose calculator is left', () =>
     assert.equal(hit, null, `${name} still mentions "${hit?.[0]}"`);
   }
 });
+
+test('a sideways swipe is not also read as the browser "go back" gesture', () => {
+  // In Chrome a rightward drag started a history step back and left a blank page; both guards are needed.
+  assert.match(read('style.css'), /overscroll-behavior-x:\s*none/);
+  assert.match(read('app.js'), /addEventListener\('touchmove'[\s\S]*?event\.preventDefault\(\)[\s\S]*?\{ passive: false \}/);
+});
